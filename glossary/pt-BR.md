@@ -1,6 +1,6 @@
 # Brazilian Portuguese localization glossary
 
-Use Apple's pt-BR system terms for standard commands ([Atalhos de teclado do Mac](https://support.apple.com/pt-br/102650)) and the Final Cut Pro / Motion / Keynote terms for animation and shapes. Keep object names, user content, file extensions, product names, format names and keyboard shortcut glyphs intact. Register, punctuation and button grammar are in `Localization/style/pt-BR.md` (você, infinitive commands without articles, sentence case, “…” quotes, … with no space before it, gerund progress text such as “Carregando…”).
+Use Apple's pt-BR system terms for standard commands ([Atalhos de teclado do Mac](https://support.apple.com/pt-br/102650)) and the Final Cut Pro / Motion / Keynote terms for animation and shapes. Keep object names, user content, file extensions, product names, format names and keyboard shortcut glyphs intact. Register, punctuation and button grammar are in `style/pt-BR.md` (você, infinitive commands without articles, sentence case, “…” quotes, … with no space before it, gerund progress text such as “Carregando…”).
 
 Animation “Key/Keyframe” is always “quadro principal” (plural “quadros principais”), as in Apple's Keynote, Final Cut Pro and Motion, “Frame” is “quadro” and the playhead is “cursor de reprodução”. Rendering “Outline” is the visible contour (Contorno); the object tree uses “Hierarquia”. Camera faces on the view cube (Front, Back, Left, Right, Top, Bottom) are Frontal, Posterior, Esquerda, Direita, Superior, Inferior (they agree with “vista”); navigation “Back” is Voltar. “Asset” is a reusable model in the Asset Manager: recurso (Gerenciador de recursos); a scene “Object” is “objeto”, a model “Part” is “peça”, a list “Item” is “item”. Animation “Record/Recording” records motion: gravar / gravação; one recorded “Take” is a “tomada”; the Presenter screen recorder is “gravação de tela”. Boolean combine modes follow Keynote: Combinar - Unir / Cruzar / Subtrair / Excluir. “Replicate” is a service name and stays Replicate. “Focus Mode” isolates the selection: Modo de isolamento (Isolar alvo ativo, Isolar este ramo). “Camera Roll” is the camera's roll around the view axis (rolagem da câmera), never the Photos library. Error titles of the form “X Not Moved/Changed/Pasted” read “Não foi possível mover/alterar/colar X”.
 
@@ -348,7 +348,7 @@ Animation “Key/Keyframe” is always “quadro principal” (plural “quadros
 | New Preset… | Novo pré-ajuste… |
 | New Scene | Nova cena |
 | Next | Seguinte |
-| Next Animation Frame | Quadro da animação seguinte |
+| Next Animation Frame | Quadro seguinte da animação |
 | Next Key | Quadro principal seguinte |
 | No Animation Selected | Nenhuma animação selecionada |
 | No keys yet | Nenhum quadro principal ainda |
@@ -419,6 +419,7 @@ Animation “Key/Keyframe” is always “quadro principal” (plural “quadros
 | Playhead | Cursor de reprodução |
 | Pose | Pose |
 | Position | Posição |
+| Position - X / Rotation - X / Offset - X (axis labels) | Posição - X / Rotação - X / Deslocamento - X (keep the “ - ” separator) |
 | Prediction (Replicate) | Previsão |
 | Present (menu bar) | Apresentar |
 | Presenter | Apresentador |
@@ -431,9 +432,9 @@ Animation “Key/Keyframe” is always “quadro principal” (plural “quadros
 | Preview unavailable | Pré-visualização indisponível |
 | Preview Whole Animation | Pré-visualizar a animação inteira |
 | Previous | Anterior |
-| Previous Animation Frame | Quadro da animação anterior |
+| Previous Animation Frame | Quadro anterior da animação |
 | Previous Key | Quadro principal anterior |
-| Primary | Principal |
+| Primary | Principal (in key summaries such as “%lld Keys · Primary” the primary key is “Referência”, matching “Quadro principal de referência”) |
 | Primary Key / Primary key | Quadro principal de referência |
 | Privacy Policy | Política de Privacidade |
 | Process | Processar |
@@ -589,7 +590,7 @@ Animation “Key/Keyframe” is always “quadro principal” (plural “quadros
 | Tool names (Move Tool, Rotate Tool …) | Ferramenta Mover, Ferramenta Girar, Ferramenta Espelhar, Ferramenta Criar, Ferramenta Apagar, Ferramenta Pintar, Ferramenta Selecionar, Ferramenta Virar, Ferramenta Escala, Ferramenta Clonar e mover |
 | Brush shapes, short labels / long names | Cúbica, Cúbica - Oca, Esférica, Esférica - Oca, Esférica - Argila / Pincel cúbico - %@, Pincel cúbico oco - %@, Pincel esférico de argila - %@ |
 | Brush texture names (Dither / Random / Uniform Brush Texture) | Textura de pincel pontilhada / aleatória / uniforme |
-| Distribution - Bezier / Linear / Tile | Distribuição - Bezier / Linear / Lado a lado |
+| Distribution - Bezier / Linear / Tile | Distribuição - Bézier / Linear / Lado a lado (curva de Bézier) |
 | Lighting - Blinn / Constant / Physically Based | Iluminação - Blinn / Constante / Baseada em física |
 | Style - Voxels / Pixel Isometric / Surface Nets / Smooth MC / Faceted MC | Estilo - Voxels / Pixel isométrico / Surface Nets / MC suave / MC facetado |
 | Debug - Off / On / Wireframe | Depuração - Desativada / Ativada / Wireframe |
@@ -610,7 +611,7 @@ Animation “Key/Keyframe” is always “quadro principal” (plural “quadros
 | Translation (transform) | Translação |
 | Transparency | Transparência |
 | Transparent Background | Fundo transparente |
-| Trim start / Trim end | Aparar início / Aparar fim |
+| Trim start / Trim end | Recortar início / Recortar fim (Apple Keynote: Recortar) |
 | Turn On IK / Enable IK | Ativar IK |
 | Turntable | Plataforma giratória |
 | Unable to … (alert titles) | Não foi possível … (Não foi possível apagar a cena) |

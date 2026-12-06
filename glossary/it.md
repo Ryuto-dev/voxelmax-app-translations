@@ -1,6 +1,6 @@
 # Italian localization glossary
 
-Use Apple's Italian system terms for standard commands ([Apple Mac keyboard shortcuts](https://support.apple.com/it-it/102650)) and the Final Cut Pro / Keynote terms for animation. The entries were checked against the Italian strings Apple ships in macOS (AppKit, UIKitCore, Finder, Foto, Note, Keynote, Pages, Final Cut Pro, Pixelmator Pro). Keep object names, user content, file extensions, product names, format names and keyboard shortcut glyphs intact. Register, punctuation and button grammar are in `Localization/style/it.md` (tu, tu-imperative commands, “ ” quotes, ’ apostrophe, … with no space before it, first-person progress "Carico…").
+Use Apple's Italian system terms for standard commands ([Apple Mac keyboard shortcuts](https://support.apple.com/it-it/102650)) and the Final Cut Pro / Keynote terms for animation. The entries were checked against the Italian strings Apple ships in macOS (AppKit, UIKitCore, Finder, Foto, Note, Keynote, Pages, Final Cut Pro, Pixelmator Pro). Keep object names, user content, file extensions, product names, format names and keyboard shortcut glyphs intact. Register, punctuation and button grammar are in `style/it.md` (tu, tu-imperative commands, “ ” quotes, ’ apostrophe, … with no space before it, first-person progress "Carico…").
 
 Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogrammi chiave”) and “Frame” is “fotogramma”; the playhead is “testina di riproduzione”. Rendering “Outline” is the visible contour (Contorno); the object tree uses “Gerarchia”. Camera faces on the view cube (Front, Back, Left, Right, Top, Bottom) are Fronte, Retro, Sinistra, Destra, Sopra, Sotto; navigation “Back” is Indietro. “Asset” is a reusable model in the Asset Manager: risorsa (Gestore risorse); a scene “Object” is “oggetto”, a model “Part” is “parte”, a list “Item” is “elemento”. Animation “Record/Recording” records motion: registra / registrazione; a recorded take is a “ripresa”; the Presenter screen recorder is “registrazione dello schermo”. Boolean combine modes follow Keynote: Combina - Unisci / Interseca / Sottrai / Escludi. “Replicate” is a service name and stays Replicate. Error titles of the form “X Not Moved/Changed/Pasted” read “Impossibile spostare/modificare/incollare X”. Redo, Restore and Revert are “Ripristina” as in Apple's current Italian; Reset is always “Reimposta”. A UI node in the scene hierarchy is “elemento”, its parent and child “elemento padre” / “elemento figlio”; an IK or animation target is “destinazione”, an IK goal “obiettivo”.
 
@@ -53,6 +53,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Auto | Automatico |
 | Automatic | Automatico |
 | Avg. / ETA / Pct. / SPP (ray tracing HUD) | Media / Rim. / Perc. / SPP |
+| ETA (export and render progress, “Exporting ETA”) | Tempo rim. |
 | Axis | Asse |
 | Back (camera face) | Retro |
 | Back (navigation) | Indietro |
@@ -172,7 +173,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Duplicate Animation | Duplica animazione |
 | Duration | Durata |
 | Dynamic Range (EDR) | Gamma dinamica |
-| Ease In / Ease Out / Ease In & Out | Accelerazione / Decelerazione / Accelera e decelera (Keynote) |
+| Ease In / Ease Out / Ease In & Out | Accelerazione / Decelerazione / Accelera e decelera (Final Cut Pro) |
 | Easing | Accelerazione |
 | Easing Curve | Curva di accelerazione |
 | Easing Curve Not Changed | Impossibile modificare la curva di accelerazione |
@@ -200,7 +201,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Enter Object | Entra nell’oggetto |
 | Environment | Ambiente |
 | Erase | Cancella |
-| Erase Tool | Gomma |
+| Erase Tool | Strumento Gomma |
 | Error | Errore |
 | Execute Command | Esegui comando |
 | Expand | Espandi |
@@ -269,7 +270,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Guide Plane | Piano guida |
 | Help | Aiuto |
 | Help Center | Centro assistenza |
-| Helpers (Visible Helpers, Side Guides) | Ausili (Ausili visibili, Guide laterali) |
+| Helpers (Visible Helpers, Main Tools Helpers) | Aiuti visivi (Aiuti visivi, Aiuti visivi degli strumenti principali); never “Ausili”, which reads as accessibility aids, and not “Guide”, which is Side Guides (Guide laterali) |
 | Hidden | Nascosto |
 | Hide | Nascondi |
 | Hide Properties | Nascondi proprietà |
@@ -577,7 +578,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Tint / Grain (renderer settings) | Tinta / Grana |
 | Tip (IK chain end) | Estremità |
 | Tool | Strumento |
-| Tool names (Move Tool, Rotate Tool …) | Strumento Sposta, Strumento Ruota, Strumento Crea, Strumento Dipingi; Erase Tool = Gomma |
+| Tool names (Move Tool, Rotate Tool …) | Strumento Sposta, Strumento Ruota, Strumento Crea, Strumento Dipingi; Erase Tool = Strumento Gomma |
 | Toolbars | Barre strumenti |
 | Tools | Strumenti |
 | Tooltip | Suggerimento |
@@ -638,7 +639,7 @@ Animation “Key/Keyframe” is always “fotogramma chiave” (plural “fotogr
 | Set Joint Pivots / Set Joint Pivots of %@ | Imposta perni delle articolazioni / Imposta perni delle articolazioni di %@ |
 | Pin Pivots of %@ to Joints | Fissa i perni di %@ alle articolazioni |
 | Transform Space: Global / Local / Parent | Spazio di trasformazione: Globale / Locale / Padre |
-| Visible Helpers - Primary / Primary & Secondary | Ausili visibili - Principali / Principali e secondari |
+| Visible Helpers - Primary / Primary & Secondary | Aiuti visivi - Principali / Principali e secondari |
 | Renderer (technical errors) | Motore di rendering |
 | Smoothness (Surface Nets slider) | Smussatura |
 | Surface Nets | Surface Nets (algorithm name) |
