@@ -1,0 +1,33 @@
+name: Translation problem
+description: A string reads wrong, is cut off, or uses the wrong term in your language.
+labels: ["translation"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: German (de)
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Where it appears
+      description: The screen, menu or dialog, on iPhone, iPad or Mac.
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: input
+    id: suggestion
+    attributes:
+      label: Suggested text
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What's wrong with the current text. A screenshot helps.

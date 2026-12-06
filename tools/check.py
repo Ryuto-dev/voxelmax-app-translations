@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+NS = {"x": "urn:oasis:names:tc:xliff:document:1.2"}
+PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:lld|llu|ld|lu|hhd|d|i|u|x|X|f|g|e|@|s|c|%)|%#@[A-Za-z0-9_]+@")
+MARKUP = re.compile(r"</?[a-z]+>")
+PROTECTED = ["Voxel Max", "Foundry", "MagicaVoxel", "Qubicle", "VoxEdit", "Blockbench", "VMAX", "VOX", "GLTF", "GLB", "OBJ", "FBX", "STL", "USDZ", "DAE", "SCNZ", "PNG", "MP4", "iCloud", "Apple Pencil"]
+CEDILLA = re.compile("[şţŞŢ]")
+
+
+def unpositioned(text):
+    return sorted(re.sub(r"\d+\$", "", p) for p in PLACEHOLDER.findall(text))
+
+
+def check(source, target, lang):
+    problems = []
+    if unpositioned(source) != unpositioned(target):
+        problems.append("placeholders differ from the English")
+    if sorted(MARKUP.findall(source)) != sorted(MARKUP.findall(target)):
+        problems.append("markup tags differ from the English")
+    if source.count("\n") != target.count("\n"):
+        problems.append("line breaks differ from the English")
+    for name in PROTECTED:
+        if re.search(rf"(?<![A-Za-z]){re.escape(name)}(?![A-Za-z])", source) and name not in target:
+            problems.append(f"'{name}' must stay as it is")
+    if source.endswith("…") and not target.endswith("…"):
+        problems.append("must end with the ellipsis character …")
+    if "..." in target and "..." not in source:
+        problems.append("use the ellipsis character … instead of three dots")
+    if lang == "ro" and CEDILLA.search(target):
+        problems.append("use comma-below ș and ț, not cedilla ş and ţ")
+    return problems
+
+
+def warnings(source, target):
+    if len(source) <= 24 and "\n" not in source and len(target) > max(12, int(len(source) * 2.2)):
+        return [f"long for a button or menu title ({len(target)} characters for {len(source)} in English); check it on screen"]
+    return []
+
+
+def main(paths):
+    failures = 0
+    notes = 0
+    files = [Path(p) for p in paths] or sorted(Path(__file__).resolve().parents[1].joinpath("languages").glob("*.xliff"))
+    for path in files:
+        root = ET.parse(path).getroot()
+        for file in root.findall("x:file", NS):
+            lang = file.get("target-language")
+            for unit in file.iter(f"{{{NS['x']}}}trans-unit"):
+                source = unit.find("x:source", NS).text or ""
+                target_node = unit.find("x:target", NS)
+                target = target_node.text if target_node is not None else None
+                if not target:
+                    continue
+                for problem in check(source, target, lang):
+                    failures += 1
+                    print(f"{path.name}: {file.get('original')} › {unit.get('id')}: {problem}")
+                for warning in warnings(source, target):
+                    notes += 1
+                    print(f"note {path.name}: {file.get('original')} › {unit.get('id')}: {warning}")
+    print(f"{failures} problems, {notes} notes")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
